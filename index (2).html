@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyjal Summit raid plan</title>
+<meta name="claude:search" content="A raid night planner for Hyjal Summit, the 20-player raid in WoW Forever. Pick one of the 13 bosses to see the raid leader's tactics, extra tips from a guide video, the key rules, named assignments and every raider's job, or pick a player to see their jobs for the whole night. Dark forest styling with class-coloured names, like a raid leader's tactics sheet or a boss strategy addon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1512;--bg2:#141e1a;--card:#1a2622;--line:#2a3a34;--ink:#ece9df;--mute:#a0aca6;--acc:#8fe3b0;--warn:#ff9a62;--amy:#b9a0f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0;color:var(--ink)}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.6vw,38px)}
+h3{font-size:20px}
+p{margin:0}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:radial-gradient(120% 140% at 85% 0%,#1e3b2f 0%,var(--bg) 62%);border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);margin-top:10px;max-width:70ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;color:var(--mute);font-size:15px}
+.facts b{color:var(--ink);font-weight:600}
+.pick{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick label{font-weight:600;margin-right:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);font-size:15px;font-weight:600}
+.chip[aria-pressed=true]{border-color:currentColor;background:#22312b;box-shadow:inset 0 0 0 1px currentColor}
+.chip.none{color:var(--mute)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav.bosses{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin;align-items:center}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:10px;color:var(--ink);text-decoration:none;border:1px solid transparent;font-weight:600;font-size:15px}
+nav a[aria-current=true]{background:var(--card);border-color:var(--acc)}
+nav .w{flex:none;font-size:13px;color:var(--mute);padding:0 2px 0 10px;border-left:1px solid var(--line);margin-left:4px}
+nav .w:first-child{border:0;margin:0;padding-left:0}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:var(--mute);font-size:15px}
+.lead{margin-top:14px;font-size:17px;max-width:70ch}
+.box{margin-top:16px;padding:14px 16px;border-radius:12px}
+.box h4{margin:0 0 6px;font-size:15px}
+.box ul{margin:0;padding-left:18px;font-size:15px}
+.box li+li{margin-top:5px}
+.rl{background:#18291f;border:1px solid var(--acc)}.rl h4{color:var(--acc)}
+.vid{background:#2a2118;border:1px solid var(--warn)}.vid h4{color:var(--warn)}
+.dif{background:#221d30;border:1px solid var(--amy)}.dif h4{color:var(--amy)}
+.rules{display:grid;gap:10px;margin-top:16px}
+.rule{background:var(--card);border-radius:12px;padding:14px 16px}
+.rule b{display:block;font-size:17px;color:var(--acc)}
+.rule span{color:var(--mute);font-size:15px}
+.me{background:#1a2d24;border:1px solid var(--acc);border-radius:14px;padding:18px}
+.me h3{font-family:Inter,sans-serif;font-size:15px;color:var(--acc);font-weight:700}
+.me .who{font-size:22px;font-weight:700;margin-top:4px}
+.me p{margin-top:8px;font-size:17px}
+.me .all{margin-top:8px;color:var(--mute);font-size:15px}
+.hint{color:var(--mute);font-size:15px;border:1px dashed var(--line);border-radius:14px;padding:18px}
+.sec{margin-top:34px}
+.sec>h3{margin-bottom:12px}
+.asg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+.as{background:var(--card);border-radius:12px;padding:12px 16px;font-size:15px}
+.as b{display:block;color:var(--mute);font-size:14px;font-weight:600}
+.abil{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.ab{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ab div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ab em{font-style:normal;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.ab p{margin-top:6px;color:var(--mute);font-size:15px}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:10px 26px}
+.role h4{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:600}
+.job{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:10px 12px;border-radius:10px;border:1px solid transparent}
+.job+.job{border-top-color:var(--line);border-radius:0}
+.job.on{background:#1a2d24;border-color:var(--acc);border-radius:10px}
+.job .n{font-weight:700;line-height:1.25}
+.job .n small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.job p{font-size:15px}
+@media(max-width:520px){.job{grid-template-columns:minmax(0,1fr);gap:2px}}
+.all-r{margin-top:12px;padding:12px 16px;background:var(--card);border-radius:12px;font-size:15px}
+.all-r b{color:var(--acc)}
+#night{background:var(--bg2);border-block:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:14px}
+td:first-child{font-weight:700;white-space:nowrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.grp{background:var(--card);border-radius:14px;padding:16px}
+.grp h4{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.pl{padding:8px 0;border-top:1px solid var(--line)}
+.pl:first-of-type{border-top:0}
+.pl .n{font-weight:700}
+.pl .n small{color:var(--mute);font-weight:500;font-size:13px;margin-left:6px}
+.pl p{color:var(--mute);font-size:14px;margin-top:2px}
+.checks{display:grid;gap:10px;margin-top:16px}
+.ck{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:12px 16px;background:var(--card);border-radius:12px;font-size:15px}
+.ck b{font-size:14px}
+.ck.ok b{color:var(--acc)}.ck.w b{color:var(--warn)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--acc)}
+footer li{margin-top:4px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.job,.chip,nav a{transition:background .15s,border-color .15s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>Hyjal Summit raid plan</h1>
+<p class="sub">Ionum's raid leader notes for all 13 bosses, with extra tips from the guide video, named assignments and every raider's job for tonight's 20. Where the two disagree, the raid leader's notes win. Pick your name to light up your jobs.</p>
+<div class="facts"><span><b>WoW Forever</b> · 20 players · level 60 · no attunement</span><span><b>Bandalar</b> first, then the three wings in any order, then the <b>finale</b></span></div>
+<div class="pick" id="pick"><label>I am</label></div>
+</div>
+</header>
+<nav class="bosses" aria-label="Bosses"><div class="row" id="nav"></div></nav>
+<main>
+<section class="band"><div class="wrap" id="boss"></div></section>
+<section class="band" id="night"><div class="wrap" id="nightw"></div></section>
+<section class="band" id="roster">
+<div class="wrap">
+<h2>Tonight's twenty</h2>
+<p class="sub">Raid-Helper groups as signed up. Every slot still shows as unconfirmed there, so check who actually shows up before the first pull.</p>
+<div class="grid4" id="groups"></div>
+<h3 class="sec">Standing assignments</h3>
+<p class="sub">These hold for every boss unless a boss page says otherwise.</p>
+<div class="asg" id="standing" style="margin-top:14px"></div>
+<h3 class="sec">Comp check</h3>
+<div class="checks" id="checks"></div>
+</div>
+</section>
+</main>
+<footer class="band">
+<div class="wrap">
+<p><b>Where this comes from.</b> The green "Raid leader's notes" boxes are Ionum's notes and lead on everything. The orange "From the video" boxes fill gaps from the Hyjal Summit guide video transcript you shared. The purple boxes show where the two disagree, and the page follows the notes there. The roster comes from <a href="https://raid-helper.xyz/raidplan/1580717863168253963">Raid-Helper</a>.</p>
+<ul>
+<li>Named jobs (off-tanks, interrupt and stun orders, markers, dispellers) are suggestions built around the roster. The raid leader confirms or changes them before the pull.</li>
+<li>Class tools (totems, stuns, cures, defensives) assume the Classic-era spellbooks behind WoW Forever's talent trees. Check anything unfamiliar in your own spellbook.</li>
+<li>The video's maker hadn't reached the last three bosses (Council of Thorns, Nythus, Wildking) when recording. Treat those tactics as early plans.</li>
+</ul>
+</div>
+</footer>
+<script>
+{
+const C={Warrior:'#C69B6D',Rogue:'#FFF468',Hunter:'#AAD372',Druid:'#FF7C0A',Shaman:'#3d95f5',Priest:'#FFFFFF',Mage:'#3FC7EB',Paladin:'#F48CBA',Warlock:'#9d9ef5'};
+const P=[
+{id:'ionum',n:'Ionum',c:'Warrior',s:'Protection',r:'Tank',g:1,k:'Main tank and raid leader. Shield Wall, Last Stand, Challenging Shout.'},
+{id:'reign',n:'ReigN',c:'Paladin',s:'Retribution',r:'Melee',g:1,k:'Hammer of Justice, Cleanse, Blessing of Protection, Holy Wrath.'},
+{id:'draevon',n:'Draevon',c:'Warrior',s:'Fury',r:'Melee',g:1,k:'Suggested off-tank 1 (Defensive stance). Pummel, Intercept.'},
+{id:'hotse',n:'Hotseknots',c:'Warrior',s:'Fury',r:'Melee',g:1,k:'Suggested off-tank 2, for adds and the third boss. Pummel, Challenging Shout.'},
+{id:'frank',n:'Frank',c:'Warrior',s:'Fury',r:'Melee',g:1,k:'Fourth tank for Council of Thorns, DPS everywhere else. Pummel, Intercept.'},
+{id:'treeborne',n:'Treeborne / Moe Koe',c:'Druid',s:'Restoration',r:'Healer',g:2,k:'Raid HoTs, Innervate, Rebirth, Remove Curse, Abolish Poison, Tranquility.'},
+{id:'wauro',n:'Wauro',c:'Paladin',s:'Retribution',r:'Melee',g:2,k:'Hammer of Justice, Cleanse, Blessing of Protection, Holy Wrath.'},
+{id:'faeloryia',n:'Faeloryia',c:'Shaman',s:'Enhancement',r:'Melee',g:2,k:'Windfury, Tremor and Grounding Totems, Earth Shock interrupt, Cure Poison and Disease, Flame Shock.'},
+{id:'ryoushi',n:'ryoushi',c:'Druid',s:'Balance',r:'Ranged',g:2,k:'Remove Curse, Abolish Poison, Innervate, Rebirth, Hurricane, Entangling Roots.'},
+{id:'strid',n:'Strid/Emske',c:'Rogue',s:'Subtlety',r:'Melee',g:2,k:'Kick, Kidney Shot, Gouge, Sprint, Evasion.'},
+{id:'fenvyr',n:'Fenvyr/Evarinthae',c:'Rogue',s:'Combat',r:'Melee',g:3,k:'Kick, Kidney Shot, Blade Flurry, Sprint, Evasion.'},
+{id:'taxton',n:'Taxton',c:'Hunter',s:'Beast Mastery',r:'Ranged',g:3,k:'Pet, Frost Trap, Tranquilizing Shot (once the tome drops), Feign Death.'},
+{id:'pip',n:'Pip',c:'Mage',s:'Frost',r:'Ranged',g:3,k:'Counterspell, Remove Lesser Curse, Frost Nova, Blizzard, Blink, Ice Block, Fire Blast.'},
+{id:'bash',n:'bash',c:'Mage',s:'Arcane',r:'Ranged',g:3,k:'Counterspell, Remove Lesser Curse, Arcane Explosion, Blink, Ice Block, Fire Blast.'},
+{id:'tameez',n:'Tameez',c:'Warlock',s:'Affliction',r:'Ranged',g:3,k:'Healthstones, Soulstone, curses, Howl of Terror, Death Coil, Immolate.'},
+{id:'ok',n:'o_k (Urkie)',c:'Priest',s:'Shadow',r:'Ranged',g:4,k:'Dispel Magic, Abolish Disease, Power Word: Shield, Fade, Psychic Scream.'},
+{id:'vuse',n:'vuse',c:'Priest',s:'Holy',r:'Healer',g:4,k:'Raid healer. Dispel Magic, Abolish Disease, Prayer of Healing.'},
+{id:'marv',n:'Marv',c:'Paladin',s:'Holy',r:'Healer',g:4,k:'Main tank healer. Cleanse, Blessing of Protection, Hammer of Justice.'},
+{id:'jknp',n:'jknp / narzug',c:'Shaman',s:'Restoration',r:'Healer',g:4,k:'Chain Heal, Mana Tide, Tremor and Grounding Totems, Cure Poison and Disease.'},
+{id:'mae',n:'Maé',c:'Priest',s:'Holy',r:'Healer',g:4,k:'Off-tank healer. Dispel Magic, Abolish Disease, Power Word: Shield.'}
+];
+const STANDING=[
+['Tanks','Ionum main tank. Suggested: Draevon off-tank 1, Hotseknots off-tank 2 for adds. Frank joins as fourth tank on Council of Thorns. Both off-tanks go to Defensive stance with a shield.'],
+['Tank healers','Marv on Ionum, Maé on the off-tanks.'],
+['Raid healers','vuse, jknp and Treeborne.'],
+['Magic dispels','vuse, Maé, o_k, with Marv as backup.'],
+['Curses','Pip, bash, Treeborne, ryoushi.'],
+['Poison','Treeborne, ryoushi, jknp, Faeloryia, and the three paladins.'],
+['Disease','vuse, Maé, o_k, jknp, Faeloryia, Marv. Druids can\'t cure disease.'],
+['Interrupt order','Strid, Fenvyr, Faeloryia (Earth Shock), Pip, bash, then Frank (Pummel).'],
+['Stun order','Strid (Kidney Shot), Fenvyr (Kidney Shot), ReigN, Wauro, Marv (Hammer of Justice).'],
+['Fear and totems','jknp: Tremor Totem. Faeloryia: Grounding Totem, plus Tremor as backup.'],
+['Warlock','Tameez: Healthstones for everyone and a Soulstone on a healer before every pull.']
+];
+const ROLES=['Tank','Healer','Melee','Ranged'];
+const W=[['Gatekeeper',['bandalar']],['Undergrove (north)',['old-gloomlurker','gharalis','kathris']],['Labyrinth (east)',['ancient-of-decay','time-lost-battalion','sylvestris']],['Peaks (south)',['anara','elder-minderel','tracker-stillwind']],['Finale',['council-of-thorns','nythus','wildking']]];
+const B=[
+{id:'bandalar',n:'Bandalar',wing:'Gatekeeper · nothing opens until he dies',t:['ionum','draevon','hotse'],
+lead:'The gatekeeper. Tank him at the top of the room, facing away. DPS stand behind him, and healers and casters stack together. Every minute treants come in from all sides. The off-tanks drag them onto the boss to be cleaved. Then Entangling Roots must be dispelled fast, because Heaven\'s Wrath follows straight after.',
+rl:['DPS stand behind Bandalar to avoid his frontal attack. Healers and casters stack together.','Tanks pick up the adds while DPS burn them down.','Dispel roots.','Lightning debuff: if you\'re targeted, move away from the raid before it explodes.'],
+vid:['Wild Slash hits everyone in front of him. Only the main tank stands there.','Seven treants every minute. Off-tanks drag them onto the boss and the melee, and ranged help cleave. If one goes for a healer, use Blessing of Protection or Fade to get it off them.','Heaven\'s Wrath (the lightning debuff) marks three players right after the roots. Put a couple of markers on the side of the room. Marked players run to the nearest free marker, one person each, 10 yards from everyone else, until it pops.','Thorns hurts everyone who swings at him, tanks included. Splash heals on the melee, big heals on the tank.'],
+diff:['Positioning: the video has everyone behind him loosely spread. The notes have healers and casters stacked together. The page follows the notes.'],
+rules:[['Face him away','Main tank at the top of the room. Only the tank is in front, because Wild Slash is a frontal.'],['Dispel roots fast','Heaven\'s Wrath comes right after. Rooted players can\'t run out with it.'],['Marked? Get away','Run to a free marker away from the raid, one per marker, and stay 10 yards clear until it explodes.']],
+ab:[['Wild Slash','Frontal','Hits everyone in front of him.'],['Treants','Adds','Seven every minute from all sides of the room.'],['Entangling Roots','Dispel','Roots players. Magic dispel at once.'],['Heaven\'s Wrath','Run out','The lightning debuff. Marks three players and explodes around them.'],['Thorns','Melee','Damages everyone who hits him in melee, tanks included.']],
+as:[['Treants','Draevon and Hotseknots pick them up and drag them onto the boss.'],['Root dispels','vuse and Maé, with o_k and Marv backing up.'],['Heaven\'s Wrath markers','Two or three world markers on the side of the room, one marked player each.'],['Treant on a healer','Paladins Blessing of Protection, priests Fade.']],
+roles:{Healer:'Stack with the casters. Splash heals on the melee for Thorns. Dispel roots fast if you\'re a dispeller. If marked, run to a free marker.',Melee:'Behind him only. Swap to treants as the off-tanks drag them in and cleave them. If marked, run to a free marker away from the raid.',Ranged:'Stack with the healers. Cleave treants when they\'re dragged in. If marked, run to a free marker away from the raid.'},
+all:'Nobody in front of him except the main tank. Kill treants on the boss. Dispel roots fast. If marked by the lightning, run to a free marker 10 yards from everyone.',
+j:{ionum:'Take him to the top of the room and face him away from the raid. Thorns hurts you too, so save Shield Wall for when the healers are busy with roots and lightning.',
+draevon:'Off-tank. Pick up treants as they come in from your side and drag them onto the boss for the cleave.',
+hotse:'Off-tank. Pick up treants from the other side and drag them onto the boss. Challenging Shout if several head for the healers.',
+marv:'Ionum\'s healer: big heals, because Thorns plus his swings add up. Blessing of Protection a healer if a treant reaches them.',
+mae:'Off-tank healer, and root dispel straight away.',vuse:'Raid healer and first root dispeller. Splash heals on the melee for Thorns.'}},
+{id:'old-gloomlurker',n:'Old Gloomlurker',wing:'Undergrove · first boss',t:['ionum','draevon'],
+lead:'A foggy pond where you can only see about 20 to 24 yards. He patrols, so move in together behind the tank. Tank him on the left, back against the fallen tree, so his knockback can\'t move him. The off-tank holds his friend, the Foglurker, which never dies. The part that wipes raids is the hunt: something spawns out in the fog and drains the raid until it\'s found and killed.',
+rl:['Pull: visibility is limited and Gloomlurker patrols. Move in together, tank leading. Stay close enough to keep him in sight.','Knockback: tank him on the left side of the room, behind the fallen tree.','Fog Lurkers: place markers around the room. When called, everyone moves to their assigned marker and looks for a Fog Lurker.','Be vocal on voice when you spot one. Ping its location and call out the marker.'],
+vid:['The big add he brings (the video calls it the Foglurker) has huge health and never dies. Don\'t DPS it. The off-tank holds it beside the boss and stays second on threat.','Mournful Blow knocks the tank back and wipes threat. The off-tank stays close, ready to taunt.','Gruesome Wail hits everyone within 30 yards, and you can\'t outrange it and still see him. Top the raid up and heal through.','The hunt target (the video calls it a horror) first spawns about 30 seconds in, then every 40 or so seconds. It should die within 20 seconds, then everyone goes straight back to the boss.','If it spawns close to the boss, the fog heals him 10% a second. It can\'t move, so the tank drags the boss 30 yards away from it.'],
+diff:['Names: the notes call the thing you hunt a "Fog Lurker". The video calls that a horror, and uses "Foglurker" for the big add the off-tank holds. On this page, the hunt is the Fog Lurker hunt, as in the notes.','Who hunts: the video sends the DPS out with a healer or two. The notes send everyone to an assigned marker. The page follows the notes, with the four marker teams below. Tanks and their healers stay at the boss.'],
+rules:[['Back to the tree','Main tank on the left side, against the fallen tree, so Mournful Blow can\'t knock him.'],['Hunt on the call','Go to your marker, find the Fog Lurker, call the marker and ping it, then everyone kills it.'],['Never on the big add','The add the off-tank holds can\'t die. Zero damage on it.']],
+ab:[['Gruesome Wail','Heal','Damages everyone within 30 yards. Heal through it.'],['Mournful Blow','Tank','Knocks the tank back and wipes their threat.'],['Big add (Foglurker in the video)','Off-tank','Huge health, never dies. Tank it beside the boss and leave it alone.'],['Fog Lurker hunt','Find it','Spawns out in the fog about 30 seconds in, then every 40 or so seconds, and drains the raid. Heals the boss 10% a second if it\'s near him.']],
+as:[['Star marker team','ReigN, Frank, Hotseknots, vuse'],['Circle marker team','Wauro, Faeloryia, Strid, ryoushi, jknp'],['Diamond marker team','Fenvyr, Taxton, Pip, Treeborne'],['Triangle marker team','bash, Tameez, o_k (shields), Maé'],['Stay at the boss','Ionum, Draevon, Marv'],['Hunt caller','Whoever spots it: marker name and a ping. Ionum calls when to move.']],
+roles:{Healer:'Top the raid up before every Gruesome Wail. When the hunt is called, go with your marker team and keep them alive.',Melee:'Behind the boss, close in. When the hunt is called, go to your marker, look for the Fog Lurker and call it. Kill it, then straight back to the boss.',Ranged:'Close in behind the boss, within sight of him. When the hunt is called, go to your marker team\'s spot, look, call it and kill it. Then back to the boss.'},
+all:'Move in together behind the tank. When the hunt is called, go to your marker, look for the Fog Lurker, call the marker and ping it. Kill it fast, then go straight back to the boss. Never hit the big add.',
+j:{ionum:'Lead the raid in. Tank him on the left, back against the fallen tree, and keep him still so the hunters can find their way back. Call when to hunt. If the Fog Lurker spawns near him, drag him 30 yards away from it.',
+draevon:'Hold the big add (the video\'s Foglurker) beside the boss. Nobody damages it. Stay second on the boss\'s threat, and taunt at once if Mournful Blow knocks Ionum back.',
+marv:'Stay at the boss on Ionum. Keep the boss group alive through each Wail.',
+mae:'Triangle team healer during the hunt. Between hunts, heal Draevon and the raid.',
+ok:'Triangle team. Shield your team during the hunt and nuke the Fog Lurker.'}},
+{id:'gharalis',n:'Gharalis the Abyssal',wing:'Undergrove · second boss',t:['ionum','draevon','hotse'],
+lead:'You summon him first: one pearl already sits on the platform and three more lie in the lake, guarded by fish that shred people. Grab all three within a minute. Then it\'s a tank-swap fight with acid pools, a raid scream and a debuff you wash off in the water. At 0% Kathris jumps out. Bring her to 40% and the fight ends. If you don\'t, she goes back in after 30 seconds and the crocodile starts over.',
+rl:['Collect all three pearls from the bottom of the lake.','The fish hit hard. Use Hunter pets to distract them.','Mages can Blink to the pearls while another player jumps in to collect them.','Pearls stay on the ground for one minute, so all three need to be collected and placed within that window.','Ranged spread loosely through the room for Reeking Miasma.','Don\'t stand in acid pools. The tank moves him round the room in a circle, keeping him facing the water.','Boiling Scream: raid-wide damage plus a DoT. Heal through it.','Reeking Miasma: a green debuff that slows you and damages everyone nearby. Run into the water to remove it, and don\'t stay in longer than needed: the water hurts too.','Viscous Bite: heavy hit plus bleed on the tank. Tank swap.','At 0 HP, Kathris the Haunted emerges. Bring her to 40% to end the fight. After 30 seconds she turns back into the crocodile and Phase 1 starts again.'],
+vid:['Don\'t tank the fish and don\'t try to kill them.','Swap tanks on every single bite.','Rotting Spit\'s acid pools last about 40 seconds.','Top the raid up before every Boiling Scream. That\'s the big raid damage.','Healers can\'t dispel Miasma. The water starts to boil, so get out quickly.','Off-tank grabs Kathris and everything goes on her. If he comes back, he\'s at 100% and hits harder, but takes 20% more damage. Her health carries over, so with cooldowns you can do it in one go. If not, get her to about 45 to 50% and finish next time.'],
+diff:[],
+rules:[['Three pearls inside a minute','Pets and mages pull the fish away, three collectors grab the pearls together, and all three go on the stands.'],['Swap on every Viscous Bite','Heavy hit plus a bleed on the tank.'],['Burn Kathris to 40%','Cooldowns and potions the moment she emerges. Miss it and the crocodile comes back at 100%.']],
+ab:[['Viscous Bite','Tank','Heavy hit and a bleed. Tank swap on every one.'],['Rotting Spit','Move','Acid pools that last about 40 seconds.'],['Boiling Scream','Heal','Raid-wide damage plus a DoT.'],['Reeking Miasma','Water','Green debuff: slows you and hurts everyone near you. Can\'t be dispelled. Wash it off in the water, then get out.'],['Kathris emerges','At 0%','Bring her to 40% to win. After 30 seconds she goes back in, and the crocodile returns at 100%, hitting harder but taking 20% more damage.']],
+as:[['Fish pullers','Taxton\'s pet, Pip and bash (Blink and kite)'],['Pearl collectors','Strid, Fenvyr and Faeloryia, all three at once'],['Bite swaps','Ionum and Draevon'],['Kathris pickup','Hotseknots'],['Kathris burn','Everyone: cooldowns, potions, trinkets']],
+roles:{Healer:'Top the raid up before every Boiling Scream and heal through the DoT. You can\'t dispel Miasma. Big heals on the tank after each bite. When Kathris emerges, keep the raid up while everyone burns.',Melee:'Out of the acid. If you get Miasma, jump in the water and straight back out. When Kathris emerges, everything on her.',Ranged:'Spread loosely around the room for Miasma. Out of the acid. If you get it, water then straight out. When Kathris emerges, everything on her.'},
+all:'Out of the acid. Miasma means a quick dip in the water and straight back out. When Kathris emerges, every cooldown goes on her until 40%.',
+j:{ionum:'Tank him and walk him in a slow circle round the room, facing the water, away from the acid. Swap with Draevon on every Viscous Bite.',
+draevon:'Second boss tank. Taunt on every Viscous Bite and keep the slow circle going, facing the water.',
+hotse:'Pick up Kathris the moment she emerges, then hold her still for the burn. DPS the crocodile until then.',
+taxton:'Before the pull, send your pet at the fish to drag them off the pearls. Then spread at range and DPS.',
+pip:'Pull fish away from the pearls: Blink in and kite them out. Then spread at range.',
+bash:'Pull fish away from the pearls: Blink in and kite them out. Then spread at range.',
+strid:'Pearl collector: all three collectors go in together once the fish are pulled, and place the pearls inside the minute.',
+fenvyr:'Pearl collector: go in with Strid and Faeloryia, grab a pearl and place it inside the minute.',
+faeloryia:'Pearl collector: go in with the rogues, grab a pearl and place it inside the minute. During the fight, Windfury, and Healing Stream for the Scream.',
+marv:'On whichever tank holds the crocodile. The bleed after each bite needs steady healing.'}},
+{id:'kathris',n:'Kathris the Haunted',wing:'Undergrove · last boss · tier shoulders',t:['ionum','draevon'],
+lead:'Mainly a DPS check. Tank her in the middle. Kick every Shriek, decurse fast, and swap tanks on every Shrouding Bolt. When she teleports to the centre, everyone runs out together to the stack marker. Five marked players drop puddles on the outer edge and spawn ghosts that walk to her. Stun and kill them before they arrive. After each wave, rotate clockwise to fresh positions.',
+rl:['Mainly a DPS check. Tank her in the middle of the room.','Place markers before the fight for ranged and melee positions, for where everyone moves after her centre teleport, and for the next rotation positions.','Haunted Pulse: pulsing raid damage. Heal through it.','Decurse fast.','Shrouding Bolt: tank swap every time.','Centre teleport: she teleports to the centre and fears nearby melee. Timing uncertain: possibly every minute, or at 30%, 20% and 10%.','Everyone moves as far away from her as possible, together as a group. Assign a stack marker so everyone moves together.','Five players are then marked and spawn adds. The adds walk to Kathris. Stay out of the clouds they leave behind, and drop those puddles along the outer edge of the room.','Stun and kill the adds before they reach Kathris. Any add that reaches her sets off a potentially lethal AoE. More adds come with each wave.','After each add wave, rotate slightly clockwise to the next marked positions.','Interrupt every Shriek you can. If one goes through, the whole raid is silenced and cursed.'],
+vid:['The video times the centre teleport at 30%, 20% and 10%, with 5 ghosts, then 8, then 10.','Marked players all run the same way to the same corner of the wall behind the raid, loosely stacked. Puddles stay all fight, so keep them tight without overlapping.','Paladins: Holy Wrath is huge on the ghosts. Also stun, AoE and slow them.','Save cooldowns for the 10% wave. If you lack the AoE, run the ghosts out wide and burn her before they arrive.','Optional min-max trick: hold her at about 11%, wait for a Haunt to go out, then push her under 10% while it\'s going. That delays the last ghosts as long as possible.'],
+diff:['Teleport timing: the notes say every minute or at 30/20/10%. The video says 30/20/10%. Be ready from 35%, but watch for it on a timer too.','Where marked players go: the notes say drop the puddles along the outer edge. The video says one corner of the wall behind the raid. Both keep the puddles out of the way: use the outer-edge marker Ionum places.'],
+rules:[['Kick every Shriek','A missed Shriek silences and curses the whole raid.'],['Teleport: run out together','Everyone to the stack marker, away from her. Marked players drop their puddles on the outer edge.'],['Ghosts never reach her','Stun, slow, Holy Wrath and AoE them. More come each wave, so save cooldowns for the last one.']],
+ab:[['Shriek','Interrupt','If it goes through, the whole raid is silenced and gets a curse.'],['Haunted Pulse','Heal','Pulsing raid damage for about 5 seconds.'],['Shrouding Bolt','Tank','Tank swap every time.'],['Curse','Decurse','Remove it fast.'],['Centre teleport','Run out','She jumps to the centre and fears melee nearby. Five players are marked.'],['Ghosts','Adds','Spawn on marked players, leave a cloud puddle and walk to her. 5, then 8, then 10. If one reaches her, a lethal AoE follows.']],
+as:[['Shriek kicks','Strid, Fenvyr, Faeloryia, Pip, bash in turn, with Frank as backup'],['Decurse','Pip and bash first, Treeborne and ryoushi backup'],['Shrouding Bolt swaps','Ionum and Draevon'],['Ghost control','Holy Wrath: Marv, ReigN, Wauro. Frost Nova and Blizzard: Pip, bash. Stuns in the standing order. Howl of Terror: Tameez'],['Markers','Ionum places melee, ranged, stack and rotation markers before the pull']],
+roles:{Healer:'Keep everyone topped and pump heals through each Haunted Pulse. At the teleport, run to the stack marker with the raid. If you\'re marked, drop your puddle on the outer edge.',Melee:'Get out of the centre the moment she teleports, or you\'re feared. Then kill ghosts with stuns and cleave. Back on her after each wave.',Ranged:'At the teleport, run to the stack marker. If you\'re marked, drop your puddle on the outer edge, away from the group. AoE and slow the ghosts, then back on her.'},
+all:'Kick every Shriek. When she teleports, everyone runs to the stack marker together. Marked players drop puddles on the outer edge. Ghosts die before they reach her. After each wave, rotate clockwise to the next markers. Save cooldowns for the last wave.',
+j:{ionum:'Tank her in the middle and swap with Draevon on every Shrouding Bolt. Place the markers before the pull and call each clockwise rotation.',
+draevon:'Second tank. Taunt on every Shrouding Bolt, and Pummel a Shriek if the kick order falls through.',
+frank:'Last in the Shriek kick order (Pummel). Get out of the centre fast at each teleport, then Whirlwind the ghosts.',
+reign:'Holy Wrath the ghosts as they walk in, and Hammer of Justice the closest. Out of the centre at each teleport.',
+wauro:'Holy Wrath the ghosts as they walk in, and Hammer of Justice the closest. Out of the centre at each teleport.',
+strid:'First in the Shriek kick order. Kidney Shot the ghost closest to her.',
+fenvyr:'Second in the Shriek kick order. Kidney Shot ghosts, and Blade Flurry when two walk together.',
+faeloryia:'Third in the Shriek kick order (Earth Shock). Earthbind Totem in the ghosts\' path to slow them.',
+pip:'Fourth in the Shriek kick order (Counterspell), and first decurser. Frost Nova and Blizzard the ghosts.',
+bash:'Fifth in the Shriek kick order (Counterspell), and decurser. Arcane Explosion and Frost Nova the ghosts.',
+tameez:'Howl of Terror on ghosts that get close. Healthstones and a Soulstone before the pull.',
+marv:'Ionum\'s healer, and Holy Wrath the ghosts if they get close to her.',
+treeborne:'Raid HoTs before each Haunted Pulse. Backup decurser.',ryoushi:'Backup decurser. Entangling Roots or Hurricane on the ghosts.'}},
+{id:'ancient-of-decay',n:'Ancient of Decay',wing:'Labyrinth · first boss',t:['ionum','draevon'],
+lead:'A space fight. Clear all the trash first so you have the whole room. Tank him facing the wall, with the whole raid stacked tightly behind him. Diseased players walk to the dispel marker before they\'re cured, because a cure leaves a mushroom. When he channels Putrefaction, the whole raid moves together to the next marker, and the dispel spot moves with it. Kill him before the room fills.',
+rl:['Tank the Ancient facing the wall, with all DPS and ranged stacked tightly behind him.','Place markers for the starting position and the next positions after the first mushrooms spawn. Also mark a dedicated dispel location.','Rotting Breath reduces healing received by the tank. Tank swap at 2 stacks.','Players who need a dispel move away from the group to the dispel location, get dispelled there, then return to the stack.','Being dispelled leaves a mushroom. Touching a mushroom gives you the same debuff, so avoid the brown patches.','Stay away from the mushroom patches the boss leaves. They hurt, and the fungus there can cast an ability that spreads the disease.','As soon as he starts channelling Putrefaction, everyone moves away together to the next position. Move the dispel location to the new position as well.','Space is the enrage timer. Kill him before mushrooms and disease cover the room.'],
+vid:['Rotting Breath cuts healing taken by a quarter. One tank in front, nobody else.','Mycosis, the disease, is the top killer. Druids can\'t cure it, so set who dispels and in what order.','If a fungus starts casting (5 seconds), step away from it. That starts most wipes.','Each move is a quarter turn clockwise, boss and raid together. The new dispel star goes to the left, where you just came from, so the mess stays in one place.'],
+diff:[],
+rules:[['Tight stack behind him','Mushrooms grow where you stand, so a tight group leaves one small patch.'],['Diseased? Walk to the star first','Get dispelled at the dispel marker, never in the stack, then walk back.'],['Putrefaction: move together','A quarter turn clockwise to the next marker, and the dispel spot moves too.']],
+ab:[['Rotting Breath','Tank','Frontal. Cuts healing taken by a quarter. Swap at 2 stacks.'],['Mycosis','Dispel','A disease. Curing it leaves a mushroom where you stand. Druids can\'t cure it.'],['Mushroom patches','Avoid','Brown patches that hurt and pass the disease on to anyone who touches them.'],['Fungus cast','Step away','A 5 second cast that spreads the disease.'],['Putrefaction','Move','A channel that grows mushrooms under everyone.']],
+as:[['Dispel spot','vuse stands on the dispel marker, with Maé as second'],['Backup disease cures','o_k, jknp, Marv'],['Rotting Breath swaps','Ionum and Draevon at 2 stacks'],['Move calls','Ionum calls each quarter turn and the new dispel spot']],
+roles:{Healer:'Stay in the tight stack. If you\'re diseased, walk to the dispel marker first. Watch the tank: Rotting Breath cuts their healing.',Melee:'Tight behind him. Diseased? Walk to the dispel marker, get cured, walk back. Step away from any fungus that starts casting.',Ranged:'Tight stack behind him with everyone else. Diseased? Dispel marker first. Move together on Putrefaction.'},
+all:'Stack tightly behind him. Diseased players walk to the dispel marker before they\'re cured. Stay off brown patches. Step away from any fungus that starts casting. On Putrefaction, everyone moves together to the next marker.',
+j:{ionum:'Tank him facing the wall. Swap with Draevon at 2 Rotting Breath stacks. Call each Putrefaction move and where the dispel spot goes next.',
+draevon:'Second tank. Taunt at 2 stacks on Ionum, and let yours drop off before taking him back.',
+vuse:'You\'re the dispeller on the dispel marker: cure diseased players only once they\'re standing there. Move the spot with the raid after each Putrefaction.',
+mae:'Second dispeller at the dispel marker, and heal the tank with Rotting Breath on them.',
+marv:'Ionum\'s healer. His healing taken drops as stacks build, so Shield and pre-heal. Backup disease cure.',
+treeborne:'Raid HoTs. You can\'t cure disease, so leave Mycosis to the priests.',ryoushi:'You can\'t cure disease. Stay tight and keep damage up: the room is the timer.'}},
+{id:'time-lost-battalion',n:'Time-Lost Battalion',wing:'Labyrinth · second boss',t:['ionum','draevon','hotse'],
+lead:'Three commanders in a relay, each bringing troops. Vaelorian the demon hunter first. At 45% the rock elemental Basaltus joins, and pushing Vaelorian to 35% sends him away. Basaltus at 45% brings the dragon. The dragon at 45% brings Vaelorian back. The off-tank collects every wave of troops and brings them to the active boss to be cleaved.',
+rl:['Three bosses fought in turn. At 45% the next boss spawns and the next free tank picks it up.','Each boss spawns adds. The off-tank picks them up and brings them to the active boss for cleave.','Push the first boss to 35% as fast as possible, at which point it deactivates. Switch to the second boss and repeat.','The first tank picks up the final boss and moves it to the active boss so both can be cleaved.','Vaelorian: spawns fire under himself, so the tank keeps him moving, kiting clockwise round the room. Place markers for the path.','Metamorphosis: the raid spreads loosely. He launches a fireball that does AoE damage.','Fel Kindling: you leave fire behind. Drop it on top of the fire he already left.','Basaltus spawns at 45%. Boulder Toss goes the way he faces, so move out of its path. Nobody but the tank stands in front anyway. Avalanche: raid damage and a knock-up.','The dragon spawns at 45%. Bomb debuff (like Baron Geddon\'s Living Bomb): move to the bomb marker, placed before the fight. Dispel only once you\'re there. Confirm whether it can be dispelled at all.','Absorb shield: while it\'s up, it does AoE damage and fires orbs at random players. Dodge the orbs and break the shield fast. If the shield goes up while both the dragon and Basaltus are alive, switch to the dragon at once.','When the dragon reaches 45%, Vaelorian spawns again. The tank picks him up ready for the raid to finish him.'],
+vid:['Vaelorian\'s Chaotic Attack splashes 10 yards around a random player. Ranged and healers spread 10 to 12 yards apart.','The whole raid walks round with Vaelorian as he\'s kited clockwise.','Face Basaltus against the wall. Boulder Toss can one-shot.','Healers top everyone up before Avalanche Wave.','The video names the dragon Astraea, a faerie dragon, and the bomb Arcane Bloom. Tank her right beside Basaltus, not in front of him, so melee can swap fast. Take the bloom to the empty edge, because it bursts into a pool that throws people in the air.','The shield is about 100,000 absorb. Every DPS swaps to it and uses cooldowns.','When the commanders come back, they keep their old threat tables. Taunt instantly or they run at a healer. It\'s a damage race now, so save cooldowns for the final phase.'],
+diff:['Spawn points: the video says Basaltus joins at 50%. The notes say 45%. The page uses 45%.'],
+rules:[['Off-tank brings every wave of troops','Troops get cleaved on the active boss, never chased.'],['Push to 35% fast','Each commander deactivates at 35%. Swap to the new one at once.'],['Nobody in front of Basaltus','Boulder Toss goes where he faces and can one-shot.']],
+ab:[['Vaelorian: fire trail','Kite','Fel fire under him. Kite him clockwise along the marked path.'],['Metamorphosis','Spread','A fireball that does AoE damage. Spread loosely.'],['Fel Kindling','Fire','You leave fire behind you. Drop it on his existing fire trail.'],['Basaltus: Boulder Toss','Frontal','Thrown the way he faces. Can one-shot.'],['Avalanche','Heal','Raid damage and a knock-up.'],['Dragon: bomb debuff','Run out','Like Living Bomb. Go to the bomb marker before any dispel.'],['Dragon: absorb shield','Burst','About 100,000 absorb. AoE damage and orbs at players while it\'s up.']],
+as:[['Vaelorian','Ionum, kiting clockwise along the markers'],['Basaltus','Draevon, facing the wall'],['Dragon','Ionum picks her up and brings her beside Basaltus'],['Vaelorian\'s return','Ionum or Draevon, whoever is free: taunt at once'],['Troops, all fight','Hotseknots'],['Bomb dispel','o_k waits at the bomb marker. Confirm on the first bomb whether it can be dispelled.']],
+roles:{Healer:'Spread 10 to 12 yards apart on Vaelorian and walk round with him. Top everyone up before each Avalanche. Heal through the shield\'s AoE.',Melee:'Never in front of Basaltus. Cleave the troops when the off-tank brings them in. Swap to the dragon the instant her shield goes up.',Ranged:'Spread 10 to 12 yards apart and walk clockwise with Vaelorian. Bomb on you? Go to the bomb marker. Dodge the orbs and break the shield.'},
+all:'The off-tank brings the troops to the active boss. Push each commander to 35% fast. Nobody stands in front of Basaltus. Bomb: go to the bomb marker before any dispel. Shield up: everyone on the dragon. Fel Kindling: drop your fire on his trail.',
+j:{ionum:'Vaelorian: kite him clockwise round the room along the markers, keeping him off his own fire. When Basaltus\'s 45% brings the dragon, pick her up and bring her beside Basaltus, not in front. Taunt Vaelorian back instantly when he returns.',
+draevon:'Pick up Basaltus when he spawns at 45%. Face him against the wall, away from the raid, so Boulder Toss can\'t hit anyone. Avalanche knocks you up, so use Shield Wall if it lines up with low health.',
+hotse:'Troop duty all fight. Collect every wave of adds and bring them onto the active boss for the cleave. If a commander comes back and nobody has it, taunt.',
+ok:'Bomb dispeller: wait at the bomb marker and dispel only once the bombed player is standing there. Find out on the first one whether it can be dispelled at all.',
+fenvyr:'Blade Flurry the troops on the active boss, and swap to the dragon\'s shield the instant it goes up.',
+marv:'Follow Ionum round the kite path. Blessing of Protection on a healer if a returning commander runs at them.'}},
+{id:'sylvestris',n:'Sylvestris Dusksong',wing:'Labyrinth · last boss',t:['ionum','draevon'],
+lead:'One of the kinder bosses if you spread out. She shares one health bar with her griffin, so damage on either counts. Everyone stays 10 yards apart for Ricochet. Decurse Rumination inside its 10 seconds. When the griffin comes down, she\'s immune, so everyone switches to the bird. In the last phase she mounts up: melee in a loose semicircle, ranged wide, and every cooldown.',
+rl:['Spreading out is the most important rule. Keep at least 10 yards between players to avoid Ricochet damage.','Rumination: a curse that does 10,000 damage after 10 seconds. Decurse immediately.','Sylvestris and her bird share a health pool.','Aimed Shot: heavy damage on the tank, 4 second cast. Have the tank topped up before it lands and a shield or defensive ready.','Griffin phase: when the griffin comes down, Sylvestris becomes immune. Switch DPS to the bird.','Rain of Arrows targets a random player. Move out of the area.','Mounted phase: at a certain health she mounts the griffin. Ranged keep their spacing.','Mounted Leap: she leaps at a player and deals Frost damage on landing. Melee spread in a semicircle round her instead of stacking.','Lightning appears round her in the mounted phase and damages melee. Heal through it.'],
+vid:['Cleave and DoTs are free value, because both share one health bar.','Ricochet bounces up to 20 times, so a stacked raid takes it everywhere.','Assign the decurses in each party. Mages and Druids decurse every time.','The bird flies off at the pull. You can still DoT it in the air.','When it lands, the off-tank grabs it and holds it away from the ranged: it throws lightning at anyone close.','Elune\'s Grace shields one of them for 99%, so swap to the other. Shared health means you lose nothing.','In the last phase, Storm Leap slows everyone within 10 yards of where she lands. Use every cooldown.'],
+diff:['Ability names: the notes say Rumination and Aimed Shot. The video says Ruination and Charged Shot. Same mechanics. The page uses the notes\' names.'],
+rules:[['10 yards apart, always','Ricochet bounces up to 20 times through anyone stacked.'],['Decurse inside 10 seconds','Rumination does nothing for 10 seconds, then about 10,000.'],['Hit whichever isn\'t immune','One health bar. When one is shielded or immune, everyone switches to the other.']],
+ab:[['Ricochet','Spread','Bounces from player to player, up to 20 times.'],['Rumination','Decurse','A curse that hits for about 10,000 after 10 seconds.'],['Aimed Shot','Tank','4 second cast, heavy damage on the tank.'],['Griffin phase','Switch','The griffin lands and Sylvestris turns immune. Kill the bird. It throws lightning at anyone close.'],['Rain of Arrows','Move','Lands under a random player. Walk out.'],['Mounted Leap','Spread','Leaps at a player for Frost damage and slows everyone within 10 yards.'],['Lightning (mounted)','Heal','Damages the melee around her.']],
+as:[['Decurse: groups 1 and 2','Pip, with Treeborne as backup'],['Decurse: groups 3 and 4','bash, with ryoushi as backup'],['Griffin','Draevon grabs it when it lands and holds it away from the ranged'],['Aimed Shot','Ionum uses a cooldown, Marv tops him up before the 4 second cast ends']],
+roles:{Healer:'10 yards from everyone. Keep the tank topped before every Aimed Shot. Heal the melee through the lightning in the mounted phase.',Melee:'10 yards apart even in melee. Switch to whichever target isn\'t immune. In the mounted phase, a loose semicircle round her, not a stack.',Ranged:'10 yards apart and wide. DoT both the boss and the bird, since health is shared. Walk out of Rain of Arrows.'},
+all:'10 yards from everyone, all fight. Decurse Rumination inside 10 seconds. Hit whichever of the two isn\'t immune or shielded. Walk out of Rain of Arrows. In the mounted phase, melee in a loose semicircle and every cooldown.',
+j:{ionum:'Tank Sylvestris. Use a cooldown or Shield Block for every Aimed Shot (4 second cast) and let Marv top you up first.',
+draevon:'Grab the griffin when it lands and hold it well away from the ranged, since it throws lightning at anyone close.',
+pip:'Decurser for groups 1 and 2: get Rumination off inside its 10 seconds. DoT both targets otherwise. Ten yards from everyone.',
+bash:'Decurser for groups 3 and 4: get Rumination off inside its 10 seconds. Ten yards from everyone.',
+treeborne:'Backup decurser for groups 1 and 2. Raid HoTs through the mounted phase.',
+ryoushi:'Backup decurser for groups 3 and 4. Moonfire and Insect Swarm on both targets: shared health makes DoTs free value.',
+tameez:'DoTs on both her and the bird. Shared health makes every DoT count double.',
+marv:'Ionum\'s healer: have him full before each 4 second Aimed Shot lands.'}},
+{id:'anara',n:'Anara',wing:'Peaks · first boss',t:['ionum','draevon'],
+lead:'Formation is everything. The raid moves as one column round two anchor players. One player calls Starfall, and after each cast everyone rotates clockwise to the next marked position, so the stars land in a neat line behind you. Lunar Marks go to the back to be dispelled. Lunar Fire on a tank means the other tank taunts. At the centre teleport, watch where the knockback throws you. Phase 2 swaps to Umbral Mark black holes.',
+rl:['Assign one ranged and one melee player as stack anchors. Everyone positions round them.','Assign one player to call Starfall, and mark each Starfall position beforehand.','Lunar Mark: if targeted, move away from the group toward the back. A healer dispels you once you\'re safely away. The dispel leaves a star that does massive damage nearby.','Lunar Fire: targets the tank. The off-tank taunts. The affected tank runs toward the centre of the room to be dispelled.','Starfall: when the cast ends, rotate clockwise to the next position.','Centre teleport: heavy raid damage, then a knockback. Don\'t get knocked into stars on the ground. This starts Phase 2.','Umbral Mark: marked players turn into ghosts. Move outside the circle before the debuff expires, so the black hole spawns away from the raid. Tanks reposition Anara if too many portals build up.','Umbral Fire: targets the tank. The other tank taunts, and the affected tank runs to the centre to be dispelled.','Umbral centre teleport: a large black hole pulls players toward the centre.'],
+vid:['Before the hotfix, 94% of pulls wiped here. Starfall was the top killer.','Tank her at the edge of the inner ring, with the raid outside in one tight column. Melee on her, ranged and healers right behind them.','Starfall drops a star where you stand when the cast ends. Lunar Marks go on several people, melee included. Group them up at the edge, behind the raid, away from other pools.','The rhythm: damage on the floor, everyone steps clockwise, and the mess stays behind you.','Assign one dispeller to follow the tank with Lunar Fire.','The centre teleport knocks everyone back three times. Look behind you, and stand on clean floor.','Umbral Mark hits three people and leaves a void that pulls from 20 yards. Touching it kills you. Go to the far edge, spread apart.','The second centre teleport pulls everyone in. Run out, and melee start running the moment it starts. Push her down fast before things get ugly.'],
+diff:['Lunar Fire: the notes send the affected tank toward the centre to be dispelled. The video says walk 20 yards clear. The page follows the notes: run toward the centre.'],
+rules:[['One column, two anchors','Everyone stays on the melee and ranged anchors and moves as one.'],['Step clockwise after every Starfall','On the caller\'s word, to the next marker. The stars stay behind you.'],['Marks go to the back','Lunar Mark: behind the raid, then dispel. Umbral Mark: outside the circle, far edge, spread.']],
+ab:[['Starfall','Move','Drops a star where you stand when the cast ends. The top killer.'],['Lunar Mark','Run out','On several players. Dispelling it leaves a star that does massive damage nearby.'],['Lunar / Umbral Fire','Tank','A debuff on the tank. Taunt swap, and the tank runs to the centre to be dispelled.'],['Centre teleport','Knockback','Heavy raid damage and knockbacks. Starts Phase 2.'],['Umbral Mark','Run out','Turns marked players into ghosts and leaves a black hole that pulls from 20 yards. Touching it kills.'],['Umbral centre teleport','Run out','A black hole that drags everyone to the centre.']],
+as:[['Melee anchor','Frank (suggested)'],['Ranged anchor','Tameez (suggested)'],['Starfall caller','bash (suggested)'],['Lunar and Umbral Fire dispel','Maé follows the tanks'],['Lunar Mark dispels at the back','vuse, with o_k as backup'],['Fire swaps','Ionum and Draevon']],
+roles:{Healer:'Stay in the column right behind the melee. Step clockwise with everyone after each Starfall. Top everyone up before the centre teleport.',Melee:'Stack on the melee anchor. Step clockwise after each Starfall. Lunar Mark: go to the back, get dispelled, come straight back. At the Umbral pull-in, start running out at once.',Ranged:'Stack on the ranged anchor, right behind the melee. Step clockwise after each Starfall. Umbral Mark: outside the circle, far edge, spread from other marked players.'},
+all:'Move as one column round the anchors. After every Starfall, step clockwise to the next marker. Lunar Mark: to the back, then dispel. Umbral Mark: outside the circle, far edge. At each teleport, look behind you before the knockback.',
+j:{ionum:'Tank her at the edge of the inner ring. When Lunar or Umbral Fire hits you, Draevon taunts and you run toward the centre for Maé\'s dispel. Move her if too many portals build up.',
+draevon:'Second tank. Taunt the instant Fire lands on Ionum. When it hits you, run toward the centre for the dispel.',
+frank:'Melee anchor: everyone in melee stacks on you. Move clockwise on bash\'s Starfall call, slowly enough for the column to follow.',
+tameez:'Ranged anchor: ranged and healers stack on you. Move clockwise with the column on each Starfall call.',
+bash:'Starfall caller: call the move the moment each cast ends, and name the next marker.',
+mae:'Follow the tanks: dispel Lunar and Umbral Fire as soon as the tank reaches the centre.',
+vuse:'Lunar Mark dispeller: dispel marked players only once they\'re at the back, away from the group.',
+ok:'Backup Lunar Mark dispeller at the back.'}},
+{id:'elder-minderel',n:'Elder Minderel',wing:'Peaks · second boss',t:['ionum','draevon','hotse'],
+lead:'It starts as a healing fight: you can\'t touch Minderel until the friendly polar bear is healed to full. Healers stop at about 97% until the add waves are dealt with. Two tanks hold one Huntress each, kept apart. Ranged kill the channelling platform druids. The whole raid kills each bear druid under a stun chain. Then the boss: dodge the Cyclone line, and pour Fire spells in when he freezes himself in ice.',
+rl:['Healers bring the large bear to full health, but first several waves of adds must be dealt with. Stop healing around 97% for a controlled move into Phase 2.','Consider a three-tank setup.','Huntresses: two tanks take one each. Kill them as fast as possible while keeping them apart. They spawn Lunar Beams, so move out when they cast. At 50% they channel Lunar Rage: move away from the channelling Huntress, toward the other, and bring her to 50% too.','Platform druids: kill the channelling druids as fast as possible. Ranged focus them the moment they spawn.','Bear druids can\'t be tanked. The whole raid switches to them as soon as they spawn. Chain stun them and burn them down.','Other adds: any free tank picks them up and drags them to the current kill target to be cleaved.','Cyclone: travels out the way the boss faces, then back along the same path. Melee watch when he turns toward them. Tanks move him away from the return path.','Ice Freeze: he becomes weak to Fire. Use your Fire spells now. Frost probably does little.','Bears keep spawning all fight. Kill them as soon as they get up.','Curse and Moonfire: dispel the curse and heal through the raid-wide Moonfire. Moonfire can be dispelled too, though it may not be worth it.'],
+vid:['Phase 2 starts the second the bear is full, so both Huntresses must be dead before that.','Kill the Huntresses one at a time. During Lunar Rage, be 12 yards out. Keep small gaps too, because the glaives bounce.','The third tank takes the small adds. Ranged switch to the Druid of the Talon when he runs in.','The Druid of the Claw (the bear) goes berserk and deletes tanks. Keep it stunned from full health until it\'s dead. Set a stun order before you pull.','On Ice Freeze, use every Fire spell, sapper and Immolation Aura you have.'],
+diff:['Huntress kill order: the video kills them one at a time. The notes say kill both as fast as possible, kept apart, and when one channels Lunar Rage move to the other and bring her to 50% too. The page follows the notes.'],
+rules:[['Hold the bear at 97%','Phase 2 starts when the bear is full. Finish the adds first.'],['Bears: everyone, chain stunned','Untankable. The whole raid switches, with stuns in the set order.'],['Ice means Fire','When he freezes, use every Fire spell, sapper and Fire ability.']],
+ab:[['Huntresses','Adds','Two, tanked apart. They cast Lunar Beams. At 50% they channel Lunar Rage.'],['Lunar Rage','Move','Get 12 yards out from the channelling Huntress. The glaives bounce between nearby players.'],['Platform druids','Ranged','Channellers on the platforms. Kill them as soon as they spawn.'],['Bear druids','Stun','Can\'t be tanked. Berserk and kill tanks. Chain stun and burn.'],['Cyclone','Dodge','Out along his facing, then back along the same line.'],['Ice Freeze','Fire','He takes extra Fire damage, and Frost probably does little.'],['Curse and Moonfire','Dispel','Decurse. Heal through the raid-wide Moonfire.']],
+as:[['Huntress A','Ionum'],['Huntress B','Draevon'],['Small adds','Hotseknots, dragged to the current kill target'],['Platform druids','Taxton, Pip, bash, Tameez, ryoushi, o_k'],['Bear stun order','Strid, Fenvyr, ReigN, Wauro, Marv, then Frank (Intercept)'],['Polar bear healing','All five healers, stopping at 97% until the adds are dead'],['Ice Freeze Fire damage','Pip and bash (Fireball, Fire Blast, Scorch), Tameez (Immolate, Searing Pain), Faeloryia (Flame Shock), plus sappers'],['Decurse','Pip, bash, Treeborne, ryoushi']],
+roles:{Healer:'Heal the polar bear, but stop at about 97% until both Huntresses and the bears are dead. Then finish it off on the raid leader\'s call. In the boss phase, heal through Moonfire.',Melee:'On the Huntress being killed, and switch to every bear the moment it spawns, stunning in order. Get 12 yards from a Huntress channelling Lunar Rage. In the boss phase, step off the Cyclone line when he turns to you.',Ranged:'Kill the platform druids the moment they spawn, then the Huntresses, and switch to every bear. Out of Lunar Beams. On Ice Freeze, Fire spells only.'},
+all:'Hold the bear at 97% until the adds are dead. Everyone switches to bears, stunned in order. Get away from a Huntress channelling Lunar Rage. Step off the Cyclone line. On Ice Freeze, Fire spells and sappers.',
+j:{ionum:'Hold Huntress A apart from Huntress B. In the boss phase, move Minderel off the Cyclone\'s return path.',
+draevon:'Hold Huntress B well apart from A. Never taunt a bear druid: it can\'t be tanked.',
+hotse:'Third tank: pick up the small adds and drag them to whatever the raid is killing.',
+strid:'First in the bear stun chain (Kidney Shot). Then Gouge if it\'s off cooldown.',fenvyr:'Second in the bear stun chain (Kidney Shot) when Strid\'s ends.',
+reign:'Third in the bear stun chain (Hammer of Justice).',wauro:'Fourth in the bear stun chain (Hammer of Justice).',
+frank:'Last in the bear stun chain (Intercept stun) if it\'s still alive.',
+pip:'Platform druids first. On Ice Freeze, switch to Fireball, Fire Blast and Scorch, since Frost does little. Decurser.',
+bash:'Platform druids first. On Ice Freeze, Fireball, Fire Blast and Scorch. Decurser.',
+tameez:'Platform druids first. On Ice Freeze, Immolate, Searing Pain and Soul Fire.',
+faeloryia:'Bears and Huntresses. On Ice Freeze, Flame Shock. Earth Shock interrupts as needed.',
+marv:'Fifth in the bear stun chain (Hammer of Justice) between heals. Hold the polar bear at 97%.',
+treeborne:'Polar bear healer: HoT it toward 97% and stop there until the call. Decurse in the boss phase.'}},
+{id:'tracker-stillwind',n:'Tracker Stillwind',wing:'Peaks · last boss · tier boots',t:['ionum','draevon'],
+lead:'Stay on the platform. Falling off, even near the entrance, is instant death. Swap tanks on every Piercing Armor. Sidestep his Multi-Shot cone, keeping close to him so it\'s narrow. Move off ice traps. When the bird spawns, its first wind blast is light. Move toward the bird before the heavy one.',
+rl:['Staying on the platform is the most important rule. Wind tries to push you off. Falling off means instant death, even near the entrance.','Bleed: on a random player. Heal through it. It can\'t be dispelled.','Piercing Armor: tank swap on every application, as it lowers armor.','Multi-Shot: move out of the targeted cone. Ranged stay fairly close to the boss to make dodging easier.','Burning Blades: Fire damage.','Ice traps: avoid the traps and the ice they leave. Traps freeze you, and ice makes you slide.','Wind: a bird spawns and does two wind blasts in a row, a light one then a heavy one. The first pushes everyone slightly one way. Move toward the bird and get closer to it so you aren\'t blown off the mountain.'],
+vid:['Loose stack close to him.','Piercing Armor strips three quarters of your armour.','He turns to a random player and channels Multi-Shot in a cone. Ping it and sidestep. The closer you are, the narrower the cone.','Serrated Barb, the bleed, was the top killer before the hotfix. Heal it straight away.','Freezing Arrow traps give you 3 seconds to move, or you\'re frozen for 6. They never go away, so the platform fills up.'],
+diff:['Wind: the notes say move toward the bird. The video says walk into the wind and get on top of the boss. The page follows the notes: move toward the bird.'],
+rules:[['Stay on the platform','The edges and the entrance both kill instantly.'],['Wind: go to the bird','The light blast warns you. Close in on the bird before the heavy one.'],['Swap on every Piercing Armor','It strips three quarters of the tank\'s armour.']],
+ab:[['Piercing Armor','Tank','Strips three quarters of the tank\'s armour. Swap on every one.'],['Multi-Shot','Dodge','A channelled cone at a random player. Sidestep. It\'s narrower up close.'],['Serrated Barb','Heal','A bleed on a random player. Can\'t be dispelled. Heal at once.'],['Burning Blades','Fire','The big Fire hit. Watch anyone near it.'],['Freezing Arrow','Move','A trap under a player: 3 seconds to move or 6 seconds frozen. The traps and their ice stay all fight.'],['Wind blasts','Move','A bird spawns: a light push, then a heavy one that throws you off the edge.']],
+as:[['Piercing Armor swaps','Ionum and Draevon, every application'],['Bleed healing','vuse and jknp take the random bleeds'],['Multi-Shot','Whoever it faces pings it'],['Wind','Ionum calls the bird\'s position']],
+roles:{Healer:'Loose stack close to the boss. Heal every Serrated Barb at once. When the light wind blast hits, move toward the bird.',Melee:'Close on the boss. Sidestep the Multi-Shot cone. Off the traps and ice. On the light blast, move toward the bird.',Ranged:'Stay fairly close to the boss so Multi-Shot is narrow. Ping it and sidestep. Off the traps. On the light blast, move toward the bird.'},
+all:'Stay on the platform, away from the edges and the entrance. Stay close to the boss. Sidestep the Multi-Shot cone. Off traps and ice. On the light wind blast, move toward the bird before the heavy one.',
+j:{ionum:'Tank him away from the edges. Swap with Draevon on every Piercing Armor. Call the bird\'s position when it spawns.',
+draevon:'Second tank: taunt on every Piercing Armor.',
+vuse:'Bleed healer: heal every Serrated Barb straight away, since it can\'t be dispelled.',jknp:'Bleed healer with vuse: Chain Heal through the barbs and Burning Blades.',
+taxton:'Stay fairly close, inside 15 yards, so the cone is narrow. Keep your pet off the edges.'}},
+{id:'council-of-thorns',n:'Council of Thorns',wing:'Finale · first boss',t:['ionum','draevon','hotse','frank'],
+lead:'Four druids, and four tanks. Baelin (Elder Syndarion), the Hurricane druid, is dragged far away with his own small team while the treants he summons are kited. The other three are tanked together up the ramp. Mave the healer is the main kill target: kick her Tranquility, and switch to the feral, Sendarel, while she has Barkskin. Starsong is kited around a pillar. Whether they share health is unconfirmed.',
+rl:['Run four tanks.','Place markers for Baelin\'s tanking position and for the areas other players must avoid, which are mostly for the kiting team.','If kiting is too hard, assign another tank to pick up the treants.','Mark a spot for Starsong. It must stay in range of the other healers, but ranged DPS stay away from it for now.','Share a boss health bar to check whether the bosses share health. Unconfirmed.','Elder Syndarion / Baelin: casts Hurricane on a random raid member. Extremely dangerous, so the whole raid outranges it. One tank pulls him away from the other bosses with a few healers.','The assigned tank, a Hunter and a Mage handle him. Keep a Frost Trap up all the time, and the Hunter and Mage kite the treants until the other druids are dead.','The other three bosses are tanked together up the ramp.','Feral (Sendarel): a Hunter with Tranquilizing Shot can tranq her. Tank her with the Restoration druid for cleave. If health isn\'t shared, she\'s the second kill target.','Restoration (Mave): a Protection Warrior and a Rogue. The Rogue interrupts Tranquility. She\'s the main kill target. Switch to the feral whenever Mave has Barkskin up.','Balance (Starsong): the tank kites her around a pillar to avoid her casts. If that has been hotfixed, tank her a little away from the others. Dispel her Insect Swarm. If health isn\'t shared, she\'s the third kill target.'],
+vid:['Bring four or five tanks: one per druid and a spare for treants.','Stacking the feral and Mave buffs them a little, but the cleave is worth it.','Kick every Tranquility.','Baelin goes far to the left, using the pillar and terrain. Everyone else stays about 40 yards away. Put a world marker down as the line not to cross.','Starsong\'s Starsurge hits very hard. Shields, Swiftmend and cooldowns on her tank. Ranged stay out of her circle. Insect Swarm is a poison.','When the feral enrages, the Hunter Tranq Shots her (the tome drops from Tracker Stillwind). Keep a backup taunt ready.','The video maker hadn\'t fought this boss yet. These are early plans.'],
+diff:['Treants: the video lets them run in and has a tank cleave them. The notes have the Hunter and Mage kite them with Frost Traps. The page follows the notes.','One Hunter for two jobs: the notes give Taxton both the treant kite and the feral Tranq Shot, and we have only one Hunter. The page keeps him on the kite, as the notes say, and covers the feral enrage with a backup taunt. Raid leader: decide.'],
+rules:[['Mave dies first','Kick every Tranquility. When she has Barkskin, everyone switches to the feral.'],['Stay away from Baelin','About 40 yards, behind the marker line. His Hurricane is extremely dangerous.'],['Cure Insect Swarm','Starsong\'s poison. Cure it fast.']],
+ab:[['Baelin: Hurricane','Outrange','On a random raid member. Extremely dangerous. Stay far away.'],['Baelin: Treants','Kite','Kited with a Frost Trap until the others are dead.'],['Mave: Tranquility','Interrupt','Kick every one.'],['Mave: Barkskin','Switch','Switch to the feral while it\'s up.'],['Sendarel: Enrage','Tranq','Tranquilizing Shot or a backup taunt.'],['Starsong: Starsurge','Tank','Hits her tank very hard.'],['Starsong: Insect Swarm','Dispel','A poison. Cure it fast.']],
+as:[['Mave (main target)','Ionum, with Strid kicking every Tranquility (Fenvyr as backup)'],['Sendarel (feral)','Hotseknots, beside Mave for the cleave. Frank or Draevon ready with a backup taunt on her enrage'],['Starsong','Draevon, kiting her around the pillar at her own marker. Maé heals him'],['Baelin team','Frank tanks him far left past the marker line, with jknp and Treeborne healing. Taxton (Frost Trap) and Pip kite the treants'],['Insect Swarm cures','ryoushi, Marv, ReigN, Wauro'],['Health check','One player shares a boss health bar on the first pull to see whether health is shared']],
+roles:{Healer:'Stay in range of the main stack and of Starsong\'s marker. Never go past the Baelin line unless you\'re on his team.',Melee:'On Mave. Switch to the feral the moment Mave casts Barkskin. Kick Tranquility if Strid\'s kick misses.',Ranged:'Stay about 40 yards from Baelin and out of Starsong\'s circle. On Mave, switching to the feral during Barkskin.'},
+all:'Kill Mave first and kick every Tranquility. Switch to the feral during Barkskin. Stay 40 yards from Baelin, behind the marker line. Stay out of Starsong\'s circle. Cure Insect Swarm.',
+j:{ionum:'Tank Mave, the main target, up the ramp with the feral beside her. Ask for a shared health bar check on the first pull.',
+hotse:'Tank Sendarel, the feral, right beside Mave so the melee cleave both. When she enrages, Shield Wall until the taunt swap or the Tranq Shot.',
+draevon:'Tank Starsong at her own marker, kiting her round the pillar to dodge her casts. If that\'s been hotfixed, tank her a little away from the others. Starsurge hits very hard: use your cooldowns.',
+frank:'Tank Baelin. Drag him far to the left past the marker line, using the pillar and terrain. jknp and Treeborne go with you.',
+strid:'Kick every one of Mave\'s Tranquility casts. That\'s your main job.',
+fenvyr:'Backup Tranquility kick for Strid. Blade Flurry across Mave and the feral.',
+taxton:'Treant kite team: keep a Frost Trap down all the time and kite Baelin\'s treants with Pip until the other druids are dead. If you have the Tranquilizing Shot tome and the raid leader frees you, tranq the feral\'s enrage.',
+pip:'Treant kite team with Taxton: Frost Nova, Blizzard and Cone of Cold to keep them off the healers until the other druids are dead.',
+jknp:'Go with Frank on Baelin\'s team and keep him alive far from the raid.',
+treeborne:'Go with Frank on Baelin\'s team. Cure Insect Swarm if you can reach.',
+mae:'Starsong\'s tank healer: Shield Draevon and have heals landing on every Starsurge.',
+ryoushi:'First Insect Swarm curer (Abolish Poison). Stay out of Starsong\'s circle.',
+reign:'Cleanse Insect Swarm as backup. On Mave, switching to the feral during Barkskin.',
+wauro:'Cleanse Insect Swarm as backup. On Mave, switching to the feral during Barkskin.'}},
+{id:'nythus',n:'Nythus',wing:'Finale · second boss',t:['ionum','draevon'],
+lead:'A heavy healing fight with no hard enrage. The tank stands at his side, not in front, because of the frontal. Swap tanks at 2 stacks of Breath of Decay. Melee split into small groups on markers so the lightning can\'t chain far. Ranged and healers spread. Free anyone caught in brambles fast. At full energy he pulls the raid into the dream: constant damage, but unlimited mana. Then he\'s stunned for 10 seconds and takes double damage.',
+rl:['He has a frontal that targets the tank. The tank stands at his side, not directly in front.','Chain Lightning jumps between players and grows with every bounce. Ranged spread out to stop it chaining.','Divide melee into a few set groups so the lightning only bounces inside each group.','Breath of Decay: frontal that puts a debuff on the tank. Swap at 2 stacks.','Brambles trap players and do growing damage until they kill them. DPS switch to trapped players and destroy the brambles. Brambles can be stunned. Free trapped players as fast as possible.','Emerald Lightning: careful when brambles are up. If someone is trapped and he starts casting Lightning, melee stay in their group until it lands, then move.','At full energy he moves to Phase 2. All Phase 1 mechanics stay. He does constant raid damage. Healers have unlimited mana, so keep healing.','When Phase 2 ends he\'s stunned for 10 seconds and takes double damage. Free brambled players first, then burn him.'],
+vid:['Bring 6 or 7 healers, even off-spec.','Tanks on the left mark of the platform, facing him away. Everyone else on the right.','Two or three melee on each marker. Ranged and healers 10 to 12 yards apart, so the lightning stops at two or three bounces.','If the Crushing Brambles cast finishes, the trapped player dies. Stun it near the end to buy time.','Don\'t cross between groups while he casts Emerald Lightning, or you link them. Wait for it to land.','The video maker hadn\'t fought this boss yet. These are early plans.'],
+diff:['Tank position: the video faces him away on the left mark. The notes put the tank at his side, not in front. The page follows the notes: at his side, with the frontal pointed away from the raid.'],
+rules:[['Melee in your group, ranged 10 yards apart','The lightning grows with every bounce. Keep chains short.'],['Free brambled players fast','Trapped players die when the cast finishes. Stun the brambles to buy time.'],['Burn the stun','10 seconds of double damage after Phase 2. Free brambles first, then everything.']],
+ab:[['Emerald Lightning','Spread','Chain lightning that grows with every bounce.'],['Breath of Decay','Tank','Frontal with a debuff on the tank. Swap at 2 stacks.'],['Crushing Brambles','Free','Roots a player with growing damage. Kills when the cast finishes. Can be stunned.'],['Phase 2: the dream','Heal','Constant raid damage, unlimited mana.'],['Stun window','Burn','After Phase 2: stunned for 10 seconds and takes double damage.']],
+as:[['Breath of Decay swaps','Ionum and Draevon at 2 stacks'],['Red marker group','ReigN, Frank, Hotseknots'],['Blue marker group','Wauro, Faeloryia'],['Green marker group','Strid, Fenvyr'],['Bramble stuns','Rogues and paladins in the stun order'],['Extra healers','Suggested off-spec: ryoushi and o_k, to reach 7 healers if the raid leader agrees']],
+roles:{Healer:'10 to 12 yards from everyone. In Phase 2 your mana is unlimited, so spam your biggest heals. Keep brambled players alive while DPS free them.',Melee:'Stay in your marker group. Free brambled players, but don\'t cross between groups while Emerald Lightning is casting: wait for it to land. Send everything in the stun window.',Ranged:'10 to 12 yards apart. Switch to brambles the moment someone is trapped. Send every cooldown in the stun window.'},
+all:'Melee in your group, ranged and healers 10 to 12 yards apart. Free brambled players fast, but never cross groups during Emerald Lightning. In the dream, heal big. In the 10-second stun, free brambles first, then everything.',
+j:{ionum:'Tank him from his side with the frontal pointed away from the raid. Swap with Draevon at 2 stacks of Breath of Decay.',
+draevon:'Second tank. Taunt at 2 stacks on Ionum, and stand at his side too.',
+hotse:'Red marker group with ReigN and Frank. Stay inside it for the lightning.',
+ryoushi:'If the raid leader wants 7 healers, heal this fight off-spec. Otherwise spread at range and switch to brambles.',
+ok:'If the raid leader wants 7 healers, heal off-spec here. Otherwise Shield brambled players and DPS.'}},
+{id:'wildking',n:'Wildking',wing:'Finale · last boss · tier chest',t:['ionum','draevon'],
+lead:'He changes form all fight, so watch his icon. Spread by default, but stack behind him in Spider form so webs can be cleaved. Tank swap on the Night Elf form debuff and the Bird form bleed. Tremor Totem for the Bird fear. From 60%, wisps fixate players: kite them through the boss and kill them. From 45% it\'s Wild Form: green pools, poison to dispel, raid damage, and Chain Lightning on the main tank, who stands away from the raid.',
+rl:['Phase 1: spread out by default. In Spider form, the whole raid stacks behind him.','Dreamvault: raid-wide DoT. Heal through it.','Night Elf form: a healing debuff on the tank. Tank swap.','Bird form: fears the raid, so keep Tremor Totem up. Also a bleed on the tank, so tank swap.','Rhino form: charges a random player and does AoE damage around them. Stay spread.','Spider form: webs trap players. DPS switch to the webs. The whole raid stacks to cleave them.','Phase 2 at 60%: wisps spawn and fixate random players. If one reaches its target, it explodes and kills everyone nearby. Kill them first. Kite them through the boss for the cleave. Watch the fears while handling wisps.','Bird form fear is especially dangerous now: it can run you into a wisp.','Phase 3 at 45%: Wild Form, mixing earlier forms. No more Rhino charge or Spider webs.','Green pools spawn round the room. Don\'t stand in them. Wisps keep spawning.','A poison debuff: remove it with a poison dispel.','Raid-wide damage: healers ready for sustained damage.','Chain Lightning on the main tank. The main tank stays away from the raid so it can\'t chain. Grounding Totem can absorb it.'],
+vid:['Watch his icon: the form tells you what\'s coming next.','The video names the forms differently: Raven (the notes\' Bird) and Lizard (the notes\' Rhino). In his own form, Dire Laceration halves the tank\'s healing taken.','Put Tremor Totems down before the fear lands.','Spider form: five players get cocooned. Stacked behind him, they\'re easy to AoE.','A wisp that reaches you blows up everything within 20 yards.','Kill leftover wisps before he goes into Raven form. Save sappers for the next Spider form.','At about 45% he stops, gives a speech and starts a long Wild Form cast. Use that time to drop totems, kill wisps, move the main tank out and top everyone up.','The last phase is a race against healer mana. The main tank stands at max melee range from everyone. If you\'re feared next to the tank, move away fast.','The video maker hadn\'t fought this boss yet. These are early plans.'],
+diff:['Form names: the notes say Bird and Rhino. The video says Raven and Lizard. The page uses the notes\' names.'],
+rules:[['Read the form','Spread by default. Stack behind him in Spider form. Tremor before the Bird fear.'],['Wisps die before they arrive','Fixated? Kite it through the boss so it gets cleaved.'],['Main tank alone in Phase 3','Chain Lightning on the main tank. Grounding Totem in his group.']],
+ab:[['Dreamvault','Heal','Raid-wide DoT.'],['Night Elf form','Tank','Healing debuff on the tank. Swap.'],['Bird form','Fear','Fears the raid and puts a bleed on the tank. Tremor Totem, and swap.'],['Rhino form','Spread','Charges a random player, AoE around them.'],['Spider form','Stack','Webs trap players. Cleave them free.'],['Wisps (60%)','Kill','Fixate a player. If one reaches them, it explodes within 20 yards.'],['Wild Form (45%)','Race','Green pools, a poison, raid damage, Chain Lightning on the main tank.']],
+as:[['Tank swaps','Ionum and Draevon on the Night Elf debuff and the Bird bleed'],['Tremor Totem','jknp, with Faeloryia as backup'],['Grounding Totem (Phase 3)','Faeloryia. Move into Ionum\'s group before the pull so it covers him'],['Poison dispels (Phase 3)','Treeborne, ryoushi, jknp, Marv'],['Sappers','Saved for Spider form']],
+roles:{Healer:'Spread by default, stack in Spider form. Heal through Dreamvault. In Phase 3, sustained raid healing and poison cures, so pace your mana.',Melee:'Spread, except stack behind him in Spider form. Cleave webs and wisps. Fixated by a wisp? Run it through the boss.',Ranged:'Spread, except stack behind him in Spider form. Wisps are your top target from 60%. Fixated? Kite it through the boss.'},
+all:'Watch his form. Spread by default. Stack behind him in Spider form. Tremor before the Bird fear. From 60%, kill wisps first, and if one fixates you, kite it through the boss. From 45%, avoid green pools, cure the poison, and the main tank stands alone.',
+j:{ionum:'Tank and swap with Draevon on every Night Elf form debuff and Bird form bleed. In Phase 3, stand at max melee range away from everyone for Chain Lightning.',
+draevon:'Second tank. Swap with Ionum on the Night Elf form debuff and the Bird form bleed.',
+jknp:'Tremor Totem down before every Bird form fear. Chain Heal through Dreamvault, and poison cures in Phase 3.',
+faeloryia:'Move into Ionum\'s group before the pull. Grounding Totem near him in Phase 3 to eat Chain Lightning. Backup Tremor.',
+treeborne:'Poison cures in Phase 3 (Abolish Poison). Tranquility during Dreamvault if it gets heavy.',
+ryoushi:'Poison cures in Phase 3. Hurricane on webs in Spider form.',
+tameez:'Wisps first from 60%. Soulstone a healer before the pull.'}}
+];
+const CHECKS=[
+['w','Tanks','Only Ionum is signed up as a tank, and Treeborne is Restoration this time. Most bosses need two tanks, and Council of Thorns needs four. The page suggests Draevon and Hotseknots as off-tanks, with Frank as the fourth on Council, in Defensive stance with a shield. The raid leader should confirm, and those players should bring tank gear.'],
+['ok','Healers','Five: Holy Paladin, Restoration Shaman, Restoration Druid and two Holy Priests. The video wants 6 or 7 healers for Nythus. ryoushi (Balance) and o_k (Shadow) are the obvious off-spec picks.'],
+['ok','Dispels','All four covered. Magic: three priests and Marv. Curse: two mages and two druids. Poison: druids, shamans, paladins. Disease: priests, shamans, paladins. Druids can\'t cure Mycosis on Ancient of Decay.'],
+['ok','Interrupts','Two rogues, two mages, Faeloryia and three warriors cover Shriek and Tranquility comfortably.'],
+['ok','Stuns','Two rogues and three paladins for the Minderel bears, ghosts and brambles.'],
+['w','Tranq Shot','Only Taxton, and only once the tome drops from Tracker Stillwind. On Council the notes also want him kiting treants. Decide which job he does.'],
+['ok','Totems','Two shamans for Tremor (Wildking Bird fear) and Grounding (Phase 3 Chain Lightning on the tank).'],
+['ok','Fire','For Elder Minderel\'s Ice Freeze: Pip and bash, Tameez, and Faeloryia\'s Flame Shock, plus any sappers.'],
+['ok','Warlock','One: Tameez brings Healthstones and a Soulstone for a healer on every pull.'],
+['w','Groups','For Wildking\'s Grounding Totem to cover Ionum, Faeloryia needs to be in Group 1. Swapping Faeloryia and ReigN also puts Windfury on the three warriors.']
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+let me=null;try{me=localStorage.getItem('hs-me')}catch(e){}
+if(me&&!byId[me])me=null;
+const nm=p=>`<span style="color:${C[p.c]}">${p.n}</span>`;
+const roleOf=(b,p)=>b.t.includes(p.id)?'Tank':(p.r==='Tank'?'Melee':p.r);
+const jobOf=(b,p)=>b.j[p.id]||b.roles[roleOf(b,p)]||'';
+const pick=document.getElementById('pick');
+function drawPick(){pick.innerHTML='<label>I am</label>'+P.map(p=>`<button class="chip" data-p="${p.id}" style="color:${C[p.c]}" aria-pressed="${me===p.id}">${p.n}</button>`).join('')+`<button class="chip none" data-p="" aria-pressed="${!me}">Nobody, show all</button>`}
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=b.dataset.p||null;try{me?localStorage.setItem('hs-me',me):localStorage.removeItem('hs-me')}catch(e){}render()});
+const nav=document.getElementById('nav');
+const byB=Object.fromEntries(B.map(b=>[b.id,b]));
+function cur(){return byB[location.hash.slice(1)]||B[0]}
+function drawNav(b){nav.innerHTML=W.map(([w,ids])=>`<span class="w">${w}</span>`+ids.map(i=>`<a href="#${i}" aria-current="${byB[i]===b}">${byB[i].n}</a>`).join('')).join('')}
+const list=(a,cls,h)=>a&&a.length?`<div class="box ${cls}"><h4>${h}</h4><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+function drawBoss(b){
+const el=document.getElementById('boss');
+const p=me&&byId[me];
+const mine=p?`<div class="me"><h3>Your job</h3><div class="who">${nm(p)} <small style="color:var(--mute);font-size:14px;font-weight:500">${p.s} ${p.c} · ${roleOf(b,p)==='Tank'&&p.r!=='Tank'?'tanking':roleOf(b,p).toLowerCase()} this fight</small></div><p>${jobOf(b,p)}</p><p class="all">Everyone: ${b.all}</p></div>`:`<div class="hint">Pick your name at the top and your job for this fight shows here, highlighted in the list below.</div>`;
+const roles=ROLES.map(r=>{const ps=P.filter(x=>roleOf(b,x)===r);return ps.length?`<div class="role"><h4>${r==='Melee'?'Melee DPS':r==='Ranged'?'Ranged DPS':r+'s'}</h4>${ps.map(x=>`<div class="job${x.id===me?' on':''}"><div class="n">${nm(x)}<small>${x.s} ${x.c}</small></div><p>${jobOf(b,x)}</p></div>`).join('')}</div>`:''}).join('');
+el.innerHTML=`<div class="top"><div><h2>${b.n}</h2><div class="meta"><span>${b.wing}</span></div><p class="lead">${b.lead}</p>${list(b.rl,'rl',"Raid leader's notes")}${list(b.diff,'dif','Where the video disagrees (the notes win)')}${list(b.vid,'vid','From the video')}</div><div>${mine}<div class="rules">${b.rules.map(([t,d])=>`<div class="rule"><b>${t}</b><span>${d}</span></div>`).join('')}</div></div></div>
+<div class="sec"><h3>Assignments</h3><div class="asg">${b.as.map(([t,w])=>`<div class="as"><b>${t}</b>${w}</div>`).join('')}</div><p class="note">Suggested names. The raid leader confirms before the pull.</p></div>
+<div class="sec"><h3>Who does what</h3><div class="jobs">${roles}</div><p class="all-r"><b>Everyone:</b> ${b.all}</p></div>
+<div class="sec"><h3>Abilities</h3><div class="abil">${b.ab.map(([n,t,d])=>`<div class="ab"><div><b>${n}</b><em>${t}</em></div><p>${d}</p></div>`).join('')}</div></div>`;
+}
+function drawNight(){
+const w=document.getElementById('nightw');
+if(!me){w.innerHTML=`<h2>Your night at a glance</h2><p class="sub">Pick your name at the top to get your job for all 13 bosses on one card, ready to keep open on a second screen.</p>`;return}
+const p=byId[me];
+w.innerHTML=`<h2>${nm(p)}'s night</h2><p class="sub">${p.s} ${p.c} · Group ${p.g} · ${p.k}</p><div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Boss</th><th>Your job</th></tr></thead><tbody>${B.map(b=>`<tr><td><a href="#${b.id}" style="color:var(--acc)">${b.n}</a></td><td>${jobOf(b,p)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function drawRoster(){
+document.getElementById('groups').innerHTML=[1,2,3,4].map(n=>`<div class="grp"><h4>Group ${n}</h4>${P.filter(p=>p.g===n).map(p=>`<div class="pl"><div class="n">${nm(p)}<small>${p.s} ${p.c}</small></div><p>${p.k}</p></div>`).join('')}</div>`).join('');
+document.getElementById('standing').innerHTML=STANDING.map(([t,d])=>`<div class="as"><b>${t}</b>${d}</div>`).join('');
+document.getElementById('checks').innerHTML=CHECKS.map(([c,t,d])=>`<div class="ck ${c}"><b>${t}</b><span>${d}</span></div>`).join('');
+}
+function render(){const b=cur();drawPick();drawNav(b);drawBoss(b);drawNight()}
+window.addEventListener('hashchange',()=>{render();document.getElementById('boss').scrollIntoView({block:'start'})});
+drawRoster();render();
+}
+</script>
+</body>
+</html>
